@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Formations{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Liste des formations</h2>
+        <a href="{{ path('app_formations_new') }}" class="btn btn-primary">
+            + Nouvelle formation
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Niveau</th>
+                        <th>Intitulé</th>
+                        <th>Parcours</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for formation in formations %}
+                    <tr>
+                        <td>{{ formation.id }}</td>
+                        <td>{{ formation.niveau }}</td>
+                        <td>{{ formation.intitule }}</td>
+                        <td>{{ formation.parcours }}</td>
+                        <td class="text-center">
+                            <a href="{{ path('app_formations_show', {'id': formation.id}) }}"
+                               class="btn btn-sm btn-outline-secondary">
+                                Voir
+                            </a>
+                            <a href="{{ path('app_formations_edit', {'id': formation.id}) }}"
+                               class="btn btn-sm btn-outline-primary">
+                                Modifier
+                            </a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">
+                            Aucune formation trouvée
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

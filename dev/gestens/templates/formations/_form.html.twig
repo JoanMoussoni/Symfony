@@ -1,0 +1,29 @@
+{{ form_start(form, {'attr': {'class': 'card shadow-sm p-4'}}) }}
+
+<h3 class="mb-4">Formulaire</h3>
+
+<div class="mb-3">
+    {{ form_label(form.Niveau) }}
+    {{ form_widget(form.Niveau, {'attr': {'class': 'form-control'}}) }}
+    {{ form_errors(form.Niveau) }}
+</div>
+
+<div class="mb-3">
+    {{ form_label(form.Intitule) }}
+    {{ form_widget(form.Intitule, {'attr': {'class': 'form-control'}}) }}
+    {{ form_errors(form.Intitule) }}
+</div>
+
+<div class="mb-3">
+    {{ form_label(form.Parcours) }}
+    {{ form_widget(form.Parcours, {'attr': {'class': 'form-control'}}) }}
+    {{ form_errors(form.Parcours) }}
+</div>
+
+<div class="d-flex justify-content-end">
+    <button class="btn btn-primary">
+        {{ button_label|default('Enregistrer') }}
+    </button>
+</div>
+
+{{ form_end(form) }}

@@ -1,0 +1,1 @@
+{"resources":[{"@type":"Symfony\\Component\\Config\\Resource\\FileResource","resource":"/var/html/www/gestens/assets/vendor/bootstrap/bootstrap.index.js"},{"@type":"Symfony\\Component\\Config\\Resource\\FileExistenceResource","resource":"/var/html/www/gestens/assets/vendor/@popperjs/core/core.index.js","exists":true}]}

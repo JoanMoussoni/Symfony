@@ -1,0 +1,20 @@
+services:
+  symfony:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      no_cache: true
+      args:
+        USERNAME: joan # À modifier
+        USERID: 1000        # À modifier 
+        EMAIL: joan.moussoni@etu.univ-orleans.fr    # À modifier
+    container_name: fw2-symfony
+    command: /bin/bash
+    tty: true
+    stdin_open: true
+    volumes:
+    - ./dev:/var/html/www
+    ports:
+    - 8080:8000
+    environment:
+      PS1: "[ $$(whoami) | \\w ] "

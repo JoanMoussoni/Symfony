@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des cours{% endblock %}
+
+{% block body %}
+   <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Liste des Cours</h2>
+       <a href="{{ path('app_cours_new') }}" class="btn btn-success">
+            + Nouveau Cours
+        </a>
+    </div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+
+    {% set colors = ['bg-primary', 'bg-success', 'bg-info', 'bg-warning', 'bg-secondary'] %}
+
+    {% for cour in cours %}
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+
+                {# Bloc couleur neutre #}
+                <div class="{{ colors[cour.id % colors|length] }}
+                            text-white d-flex align-items-center justify-content-center"
+                     style="height: 140px;">
+                    <span class="fw-semibold text-center px-2">
+                         {{ cour.nom }}
+                    </span>
+                </div>
+
+                <div class="card-body">
+                    <h5 class="card-title">{{ cour.nom }}</h5>
+
+                    <p class="card-text text-muted mb-1">
+                        <strong>Semestre :</strong> {{ cour.semestre }}
+                    </p>
+
+                    <p class="card-text">
+                        <strong>Formation :</strong>
+                        {{ cour.formation ? cour.formation.intitule : 'Non assignée' }}
+                    </p>
+
+                    <p class="card-text small">
+                        {{ cour.description|slice(0, 100) }}
+                        {% if cour.description|length > 100 %}...{% endif %}
+                    </p>
+                </div>
+
+                <div class="card-footer d-flex justify-content-between">
+                    <a href="{{ path('app_cours_show', {id: cour.id}) }}"
+                       class="btn btn-sm btn-outline-primary">
+                        Voir
+                    </a>
+
+                    <a href="{{ path('app_cours_edit', {id: cour.id}) }}"
+                       class="btn btn-sm btn-outline-secondary">
+                        Modifier
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    {% else %}
+        <div class="col">
+            <div class="alert alert-warning">
+                Aucun cours trouvé.
+            </div>
+        </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

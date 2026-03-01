@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail de la formation{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+
+    <h1 class="mb-4"> Détail de la formation</h1>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <table class="table table-borderless mb-0">
+                <tbody>
+                    <tr>
+                        <th class="text-muted w-25">ID</th>
+                        <td>{{ formation.id }}</td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Niveau</th>
+                        <td>{{ formation.Niveau }}</td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Intitulé</th>
+                        <td>{{ formation.Intitule }}</td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">Parcours</th>
+                        <td>{{ formation.Parcours }}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div class="card-footer d-flex justify-content-between">
+            <a href="{{ path('app_formations_index') }}" class="btn btn-outline-secondary">
+                Retour à la liste
+            </a>
+
+            <div class="d-flex gap-2">
+                <a href="{{ path('app_formations_edit', {'id': formation.id}) }}"
+                   class="btn btn-outline-primary">
+                    Modifier
+                </a>
+
+                {{ include('formations/_delete_form.html.twig') }}
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
